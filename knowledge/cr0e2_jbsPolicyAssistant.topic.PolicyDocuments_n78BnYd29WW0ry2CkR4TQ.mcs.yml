@@ -1,0 +1,6 @@
+# Name: Policy Documents
+# This knowledge source provides information found in Policy Documents SharePoint.
+kind: KnowledgeSourceConfiguration
+source:
+  kind: SharePointSearchSource
+  site: https://jafferbrothers.sharepoint.com/sites/PolicyDocuments/Shared%20Documents/Policy%20Documents

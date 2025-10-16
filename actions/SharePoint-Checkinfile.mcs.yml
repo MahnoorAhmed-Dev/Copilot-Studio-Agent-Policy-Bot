@@ -1,0 +1,22 @@
+# Name: SharePoint - Check in file
+kind: TaskDialog
+inputs:
+  - kind: ManualTaskInput
+    propertyName: dataset
+    value: https://jafferbrothers.sharepoint.com/sites/PolicyDocuments
+
+modelDisplayName: Check in file
+modelDescription: Check in a checked out file in a document library, which makes the version of the document available to others.
+outputs:
+  - propertyName: Response
+
+action:
+  kind: InvokeConnectorTaskAction
+  connectionReference: cr0e2_jbsPolicyAssistant.shared_sharepointonline.218489602bcb4c84a692da55e49ac731
+  connectionProperties:
+    mode: Invoker
+
+  operationId: CheckInFile
+
+outputMode: All
+triggerCondition: true

@@ -1,0 +1,31 @@
+# Name: SharePoint - Get file properties
+kind: TaskDialog
+inputs:
+  - kind: ManualTaskInput
+    propertyName: dataset
+    value: https://jafferbrothers.sharepoint.com/sites/PolicyDocuments
+
+modelDisplayName: Get file properties
+modelDescription: |-
+  Gets the properties saved in the columns in the library for the item specified by the item id.
+              You can add a "Get file content" step and use the "File identifier" property returned by this action to get to the contents of the file.
+              When using this with the On-Premises Data Gateway, the name of the library to connect to may need to be entered manually.
+outputs:
+  - propertyName: dynamicProperties
+    name: dynamicProperties
+
+action:
+  kind: InvokeConnectorTaskAction
+  connectionReference: cr0e2_jbsPolicyAssistant.shared_sharepointonline.218489602bcb4c84a692da55e49ac731
+  connectionProperties:
+    mode: Invoker
+
+  operationId: GetFileItem
+  dynamicOutputSchema:
+    kind: Record
+    properties:
+      dynamicProperties:
+        order: 0
+        type: Any
+
+outputMode: All

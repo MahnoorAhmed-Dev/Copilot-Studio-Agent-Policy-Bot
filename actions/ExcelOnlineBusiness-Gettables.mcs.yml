@@ -1,0 +1,27 @@
+# Name: Excel Online (Business) - Get tables
+kind: TaskDialog
+inputs:
+  - kind: ManualTaskInput
+    propertyName: source
+    value: groups/eec6b478-6206-4e1f-addf-fedc59473727
+
+  - kind: AutomaticTaskInput
+    propertyName: drive
+
+  - kind: AutomaticTaskInput
+    propertyName: file
+
+modelDisplayName: Get tables
+modelDescription: Get a list of tables in the Excel workbook.
+outputs:
+  - propertyName: value
+
+action:
+  kind: InvokeConnectorTaskAction
+  connectionReference: cr0e2_jbsPolicyAssistant.shared_excelonlinebusiness.shared-excelonlinebu-9387799e-4186-4b4c-9527-c85be1921a49
+  connectionProperties:
+    mode: Invoker
+
+  operationId: GetTables
+
+outputMode: All
